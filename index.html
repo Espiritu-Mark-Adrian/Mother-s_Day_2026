@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Mother's Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.5s;
+        }
+
+        /* --- Start Screen --- */
+        #start-screen {
+            position: fixed; inset: 0; z-index: 99999;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        #start-screen h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem; color: #ef4444; margin-bottom: 20px;
+        }
+
+        #start-btn {
+            padding: 15px 40px; font-size: 1.2rem; font-family: 'Poppins', sans-serif; font-weight: 500;
+            color: white; background: #ff758c; border: none; border-radius: 30px;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        #start-btn:hover { transform: scale(1.05); background: #ef4444; }
+
+        /* --- Flowers Animation --- */
+        .flowers {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            transition: opacity 1.5s ease;
+        }
+
+        .flowers.fade { opacity: 0.3; filter: blur(1px); }
+
+        .flower {
+            position: absolute; width: 80px; height: 80px;
+            --scale: 1; transform: scale(0);
+        }
+
+        /* The animation only starts when the .run-anim class is added to the body */
+        .run-anim .flower {
+            animation: bloom 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(-90deg); }
+            100% { transform: scale(var(--scale)) rotate(0deg); }
+        }
+
+        .petal {
+            position: absolute; width: 30px; height: 50px;
+            background: radial-gradient(ellipse at bottom, var(--c1), var(--c2));
+            border-radius: 50% 50% 20% 20%; top: 50%; left: 50%;
+            margin-top: -50px; margin-left: -15px; transform-origin: bottom center;
+            box-shadow: 0 0 5px rgba(0,0,0,0.05);
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); } .petal:nth-child(2) { transform: rotate(45deg); }
+        .petal:nth-child(3) { transform: rotate(90deg); } .petal:nth-child(4) { transform: rotate(135deg); }
+        .petal:nth-child(5) { transform: rotate(180deg); } .petal:nth-child(6) { transform: rotate(225deg); }
+        .petal:nth-child(7) { transform: rotate(270deg); } .petal:nth-child(8) { transform: rotate(315deg); }
+
+        .center {
+            position: absolute; width: 24px; height: 24px;
+            background: radial-gradient(circle, #ffdb58, #f39c12);
+            border-radius: 50%; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); box-shadow: inset 0 0 5px rgba(0,0,0,0.3); z-index: 10;
+        }
+
+        .f1 { top: 12%; left: 10%; animation-delay: 0.2s; --c1: #ff9a9e; --c2: #fecfef; --scale: 1.2; }
+        .f2 { top: 78%; left: 12%; animation-delay: 0.8s; --c1: #a18cd1; --c2: #fbc2eb; --scale: 1.4; }
+        .f3 { top: 18%; left: 82%; animation-delay: 0.5s; --c1: #fad0c4; --c2: #ffd1ff; --scale: 1.1; }
+        .f4 { top: 75%; left: 85%; animation-delay: 1.1s; --c1: #ffecd2; --c2: #fcb69f; --scale: 1.5; }
+        .f5 { top: 8%;  left: 45%; animation-delay: 0.1s; --c1: #ff758c; --c2: #ff7eb3; --scale: 1.3; } 
+        .f6 { top: 85%; left: 50%; animation-delay: 0.9s; --c1: #fdfbfb; --c2: #ebedee; --scale: 1.6; } 
+        .f7 { top: 45%; left: 6%;  animation-delay: 1.4s; --c1: #e0c3fc; --c2: #8ec5fc; --scale: 1.0; } 
+        .f8 { top: 50%; left: 88%; animation-delay: 0.6s; --c1: #fbc2eb; --c2: #a6c1ee; --scale: 1.2; } 
+
+        /* --- Envelope Animation --- */
+        .envelope-wrapper {
+            position: relative; z-index: 10; transform: scale(0);
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .envelope-wrapper.show { transform: scale(1); }
+        .envelope { width: 380px; height: 240px; position: relative; border-radius: 10px; transition: opacity 0.5s; }
+        .envelope.fade { opacity: 0.1; pointer-events: none; }
+
+        .back { position: absolute; inset: 0; background: #fca5a5; border-radius: 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); z-index: 1; }
+        .letter-card { position: absolute; bottom: 5px; left: 10px; right: 10px; height: 230px; background: #fdfbf7; border-radius: 8px; z-index: 2; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .front { position: absolute; inset: 0; background: #ff8fa3; clip-path: polygon(0 40%, 50% 100%, 100% 40%, 100% 100%, 0 100%); border-radius: 10px; z-index: 3; }
+        .front-left { position: absolute; inset: 0; background: #ff9fb3; clip-path: polygon(0 0, 50% 50%, 0 100%); border-radius: 10px 0 0 10px; z-index: 3; }
+        .front-right { position: absolute; inset: 0; background: #ff99ae; clip-path: polygon(100% 0, 100% 100%, 50% 50%); border-radius: 0 10px 10px 0; z-index: 3; }
+        .flap { position: absolute; top: 0; left: 0; right: 0; height: 150px; background: #ff758c; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; z-index: 4; transition: transform 0.8s ease; border-radius: 10px 10px 0 0; }
+        .heart { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 30px; z-index: 5; transition: opacity 0.3s; }
+
+        .envelope.open .flap { transform: rotateX(180deg); }
+        .envelope.open .heart { opacity: 0; }
+
+        /* --- Whole-Page Letter Pop-up --- */
+        .full-page-wrapper {
+            position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.5s;
+        }
+        .full-page-wrapper.show { opacity: 1; pointer-events: auto; }
+        .overlay { position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.4); cursor: pointer; }
+
+        .full-page-letter {
+            position: relative; z-index: 21; background: #fdfbf7; width: 90%; max-width: 600px;
+            height: 85vh; max-height: 800px; border-radius: 12px; box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            padding: 40px 30px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; text-align: center;
+            transform: scale(0.8) translateY(20px); transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .full-page-wrapper.show .full-page-letter { transform: scale(1) translateY(0); }
+
+        .close-letter-btn {
+            position: absolute; top: 15px; right: 20px; font-size: 2rem; color: #ef4444; cursor: pointer; z-index: 22; line-height: 1;
+        }
+
+        .full-page-letter h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ef4444; margin-top: 0; margin-bottom: 15px; line-height: 1.1; }
+        .full-page-letter p { font-size: 1.05rem; color: #1f2937; line-height: 1.6; margin-bottom: 25px; max-width: 500px; }
+
+        /* --- New Photo Grid with Huge Borders & Hover Zoom --- */
+        .photo-grid-container { width: 100%; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .aligned-photos { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 360px; }
+
+        .photo-holder {
+            position: relative; background: #fdfbf7; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .photo-holder:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.25); transform: translateY(-2px); }
+
+        .photo-holder.standard { width: 105px; height: 130px; padding: 8px; }
+        .photo-holder.featured { width: 220px; height: 150px; padding: 14px; } 
+
+        .img-wrapper { width: 100%; height: 100%; position: relative; overflow: hidden; background: #e5e7eb; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .photo-holder:hover .img-wrapper img { transform: scale(1.15); }
+
+        .corner { position: absolute; width: 16px; height: 16px; background: #d1d5db; z-index: 2; }
+        .corner-tl { top: -2px; left: -2px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+        .corner-tr { top: -2px; right: -2px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+        .corner-bl { bottom: -2px; left: -2px; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+        .corner-br { bottom: -2px; right: -2px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+        /* --- Image Preview Lightbox (Modal) --- */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+        }
+        .lightbox.show { opacity: 1; pointer-events: auto; }
+        .lightbox img {
+            max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .lightbox.show img { transform: scale(1); }
+        .close-lightbox-btn {
+            position: absolute; top: 20px; right: 30px; color: white; font-size: 3rem; cursor: pointer; z-index: 10000; line-height: 1; transition: color 0.3s;
+        }
+        .close-lightbox-btn:hover { color: #fca5a5; }
+
+        /* --- Responsive Design for phones --- */
+        @media (max-width: 600px) {
+            .envelope { width: 320px; height: 200px; }
+            .flap { height: 120px; } .letter-card { height: 190px; }
+            .full-page-letter { padding: 30px 20px; }
+            .full-page-letter h1 { font-size: 2.3rem; margin-bottom: 10px; }
+            .full-page-letter p { font-size: 0.95rem; margin-bottom: 20px; }
+            #start-screen h2 { font-size: 2.2rem; }
+
+            .photo-holder.standard { width: 85px; height: 110px; padding: 6px; }
+            .photo-holder.featured { width: 180px; height: 120px; padding: 10px; }
+            
+            .f1 { top: 5%;  left: 0%;  --scale: 0.9; } .f2 { top: 85%; left: 5%;  --scale: 1.1; }
+            .f3 { top: 8%;  left: 78%; --scale: 0.8; } .f4 { top: 80%; left: 75%; --scale: 1.2; }
+            .f5 { top: 2%;  left: 40%; --scale: 1.0; } .f6 { top: 90%; left: 45%; --scale: 1.1; }
+            .f7 { top: 40%; left: -5%; --scale: 0.8; } .f8 { top: 45%; left: 80%; --scale: 0.9; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ADD YOUR BACKGROUND MUSIC FILE HERE -->
+    <audio id="bg-music" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Start Screen to bypass browser autoplay rules -->
+    <div id="start-screen">
+        <h2>For Our, Moms</h2>
+        <button id="start-btn">Tap to Open</button>
+    </div>
+
+    <!-- Beautiful Blooming Flowers -->
+    <div class="flowers" id="flowers">
+        <div class="flower f1"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="flower f2"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="flower f3"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="flower f4"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="flower f5"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="flower f6"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="flower f7"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="flower f8"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+    </div>
+
+    <!-- Envelope Animation -->
+    <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope" id="envelope">
+            <div class="back"></div><div class="letter-card"></div><div class="front-left"></div><div class="front-right"></div><div class="front"></div><div class="flap"></div>
+            <svg class="heart" viewBox="0 0 32 29.6" fill="#ef4444"><path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2 c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/></svg>
+        </div>
+    </div>
+
+    <!-- Whole-Page Letter Pop-up -->
+    <div class="full-page-wrapper" id="full-page-wrapper">
+        <div class="overlay" id="overlay"></div>
+        <div class="full-page-letter">
+            <div class="close-letter-btn" id="close-letter-btn">&times;</div>
+            <h1>HAPPY MOTHERS DAY</h1>
+            <p>To the best Moms in the world. Thank you for your endless love, patience, and warmth. You are the heart of our absolute worlds.</p>
+            
+            <div class="photo-grid-container">
+                <!-- Group 1: The 6 Aligned Photos -->
+                <div class="aligned-photos">
+                    <div class="photo-holder standard">
+                        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+                        <div class="img-wrapper"><img src="nanay.jpg" alt="Mom Photo 1"></div>
+                    </div>
+                    <div class="photo-holder standard">
+                        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+                        <div class="img-wrapper"><img src="tah_leah.jpg" alt="Mom Photo 2"></div>
+                    </div>
+                    <div class="photo-holder standard">
+                        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+                        <div class="img-wrapper"><img src="tah_lhan.jpg" alt="Mom Photo 3"></div>
+                    </div>
+                    <div class="photo-holder standard">
+                        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+                        <div class="img-wrapper"><img src="mudra.jpg" alt="Mom Photo 4"></div>
+                    </div>
+                    <div class="photo-holder standard">
+                        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+                        <div class="img-wrapper"><img src="tah_butch.jpg" alt="Mom Photo 5"></div>
+                    </div>
+                    <div class="photo-holder standard">
+                        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+                        <div class="img-wrapper"><img src="tah_ninang.jpg" alt="Mom Photo 6"></div>
+                    </div>
+                </div>
+
+                <!-- Group 2: The 7th Featured Photo -->
+                <div class="photo-holder featured">
+                    <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+                    <div class="img-wrapper"><img src="mudras+tito.jpg" alt="Main Mom Photo"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Image Preview Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="close-lightbox-btn" id="close-lightbox-btn">&times;</div>
+        <img id="lightbox-img" src="" alt="Zoomed Photo">
+    </div>
+
+    <script>
+        // Start Screen Elements
+        const startScreen = document.getElementById('start-screen');
+        const startBtn = document.getElementById('start-btn');
+        const bgMusic = document.getElementById('bg-music');
+
+        // Letter & Animation Elements
+        const flowers = document.getElementById('flowers');
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const envelope = document.getElementById('envelope');
+        const fullPageWrapper = document.getElementById('full-page-wrapper');
+        const closeLetterBtn = document.getElementById('close-letter-btn');
+        const overlay = document.getElementById('overlay');
+
+        // Lightbox Elements
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+        const allPhotos = document.querySelectorAll('.photo-holder');
+
+        // --- Start Sequence (Music + Animation) ---
+        startBtn.addEventListener('click', () => {
+            // Hide start screen
+            startScreen.style.opacity = '0';
+            setTimeout(() => { startScreen.style.visibility = 'hidden'; }, 500);
+
+            // Play music
+            bgMusic.play().catch(error => {
+                console.log("Music play blocked by browser:", error);
+            });
+
+            // Trigger flower bloom animation
+            document.body.classList.add('run-anim');
+
+            // Stage 1: Wait for flowers, show closed envelope (timer 3.5s)
+            setTimeout(() => {
+                flowers.classList.add('fade');
+                envelopeWrapper.classList.add('show');
+            }, 3500);
+
+            // Stage 2: Open flap of the envelope (timer 4.5s)
+            setTimeout(() => {
+                envelope.classList.add('open');
+            }, 4500);
+
+            // Stage 3: Automatically pop up the full-page letter AFTER the flap is open (timer 6s)
+            setTimeout(() => {
+                openLetter();
+            }, 6000);
+        });
+
+        // --- Letter Logic ---
+        function openLetter() {
+            fullPageWrapper.classList.add('show');
+            envelope.classList.add('fade');
+            document.body.style.background = 'rgba(0, 0, 0, 0.2)'; 
+        }
+
+        function closeLetter() {
+            fullPageWrapper.classList.remove('show');
+            envelope.classList.remove('fade');
+            document.body.style.background = 'linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%)'; 
+        }
+
+        closeLetterBtn.addEventListener('click', closeLetter);
+        overlay.addEventListener('click', closeLetter);
+
+        // --- Lightbox/Preview Logic ---
+        allPhotos.forEach(holder => {
+            holder.addEventListener('click', () => {
+                const imgElement = holder.querySelector('img');
+                if (imgElement) {
+                    lightboxImg.src = imgElement.src; 
+                    lightbox.classList.add('show');
+                }
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            setTimeout(() => { lightboxImg.src = ''; }, 400);
+        }
+
+        closeLightboxBtn.addEventListener('click', closeLightbox);
+        
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) closeLightbox();
+        });
+    </script>
+</body>
+</html>
